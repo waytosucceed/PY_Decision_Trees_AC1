@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+
+        h2 {
+            font-family: Comic Sans MS;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+        .label{
+        background:#ffffff;
+        color:#1f2a44;
+        text-align:left;
+        font-weight:bold;
+        white-space:nowrap;
+    }
+
+    .green{
+        background:#8bc47c;
+        color:#102910;
+    }
+
+    .red{
+        background:#d96b6b;
+        color:#2b0000;
+    }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <h1 class="text-center mt-2">Decision Trees</h1>
+    <div class="container mt3" style="line-height: 2.5rem;">
+
+       <P>
+              In the last class, we used Logistic Regression to predict whether a student would pass or fail. 
+<br>That works well when the pattern in the data is simple. But what if the situation is more complex?
+<br>Imagine you are a seismologist — a scientist who studies earthquakes. After an earthquake strikes, emergency services need to know immediately: will the damage be <b>severe</b> or <b>minor</b>? Lives depend on knowing where to send rescue teams first.
+<br>You might think like this:
+
+       </P>
+       <ul>
+           <li>If the magnitude is very high and the earthquake happened close to the surface, <b>AND</b> the buildings in the area are old, the damage is probably severe.</li>
+<li>But if the earthquake happened very deep underground <b>OR</b> far from the city, the shockwaves lose energy before reaching people.</li>
+
+       </ul>
+       <p>
+             Notice what you are doing here:
+       </p>
+       <ul>
+           <li>You are not using a single rule.</li>
+<li>You are making multiple if/else decisions.</li>
+
+       </ul>
+       <p>
+          This is how a <b style="color: blueviolet;">Decision Tree</b> makes decisions by using a series of if/else rules.
+       </p>
+        <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Understanding How Decision Trees Work</u></h2>
+       <p>
+      A <b style="color: blueviolet;">Decision Tree</b> asks a series of yes/no questions to reach a decision. It is like playing "20 Questions" to guess what the answer is.
+<br>Here is a simple example for predicting earthquake damage:
+<br><img width="70%" src="./images/Image_1.png" alt="">
+<br>The tree asks questions one at a time:
+
+
+       </p>
+       
+
+      
+       <ul>
+        <li>First question: "Was the magnitude greater than 6.0?"</li>
+<li>Depending on the answer, it asks a follow-up question</li>
+<li>It keeps going until it reaches a final decision (SEVERE or MINOR)</li>
+
+       </ul>
+      <p>
+       <b>Why is this useful?</b>
+      </p>
+
+      <ul>
+              <li><b>Easy to understand:</b> You can follow each step and see exactly how the decision is made</li>
+<li><b>Works step by step:</b> It breaks a big decision into smaller yes/no questions</li>
+<li><b>Handles real-life situations:</b> It can combine multiple conditions like
+ <br>“high magnitude AND shallow depth AND old buildings” to make better decisions</li>
+      </ul>
+
+      <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>When Do Decision Trees Beat Logistic Regression?</u></h2>
+
+      <p>
+       Let’s see a situation where <b>Logistic Regression</b> struggles, but <b>Decision Trees</b> work well.
+<br>If earthquakes with very high magnitudes always cause severe damage and very low magnitudes always cause minor damage, a simple rule based on one factor might work.
+<br>But real-world situations are more complex.
+<br>A high-magnitude earthquake deep underground may cause only minor damage, while a moderate earthquake very close to the surface in an area with old buildings can be severe.
+<br>There isn’t just one simple rule that works for all cases.
+<br>A Decision Tree handles this by asking multiple questions step by step, such as:
+
+      </p>
+      <ul>
+       <li>Is the magnitude high?</li>
+<li>Is the depth shallow?</li>
+<li>Are the buildings old?</li>
+
+      </ul>
+      <img width="70%" src="./images/Image_2.png" alt="">
+      <p>
+       Decision Trees break complex situations into a series of smaller decisions, which makes them better at handling real-world patterns.
+      </p>
+
+      <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Building a Model to Predict Earthquake Damage</u></h2>
+
+      <p>
+       Today, we will predict whether an earthquake will cause <b>severe or minor damage</b> based on four features:
+      </p>
+      <ul>
+       <li><b>magnitude:</b> The strength of the earthquake on the Richter scale</li>
+<li><b>depth_km:</b> How deep underground the earthquake originated (in kilometres)</li>
+<li><b>distance_from_city_km:</b> How far the epicentre is from the nearest city (in kilometres)</li>
+<li><b>building_age_years:</b> The average age of buildings in the affected area (in years)</li>
+      </ul>
+      <p>
+       <b style="color: rgb(50, 166, 128);">Step 1: Upload and Load the Data</b>
+<br>Let's start by loading the dataset.
+<br>First, we import <b style="color: blueviolet;">files</b> from <b style="color: blueviolet;">google.colab</b>.
+<br><b style="color: blueviolet;">files (from google.colab):</b> Allows us to upload files directly through code.
+<br><img width="30%" src="./images/Image_3.png" alt=""><br>
+
+<br>Now, we will use the <b style="color: blueviolet;">upload()</b> function of the <b style="color: blueviolet;">files</b> module.
+<br><b style="color: blueviolet;">upload():</b> Opens a file picker to upload files from your computer into Colab.
+<br><b style="color: rgb(28, 172, 28);"><u><i>Syntax:</i></u></b>
+<br>uploaded = files.upload()
+<br><img width="35%" src="./images/Image_4.png" alt="">
+<br><br>Now, let's load the dataset using pandas. Let's begin by importing <b>pandas</b>.
+<br><img width="30%" src="./images/Image_5.png" alt="">
+
+<br><br>We will read the CSV file using the <b>read_csv()</b> function of the pandas library.
+<br><img width="50%" src="./images/Image_6.png" alt="">
+<br><br>Good habits when loading data:
+
+      </p>
+      <ul>
+       <li>Always check <b>df.shape</b> — know how much data you have
+              <br><img width="40%" src="./images/Image_7.png" alt="">
+</li>
+<br><li>Always run <b>df.isnull().sum()</b> — find missing values early
+       <br><img width="30%" src="./images/Image_8.png" alt="">
+</li>
+<br><li>Always look at <b>df.head(10)</b> — make sure the data loaded correctly
+       <br><img width="50%" src="./images/Image_9.png" alt="">
+</li>
+
+<br><li><b>magnitude:</b> Earthquake strength on the Richter scale</li>
+<li><b>depth_km:</b> Depth of the earthquake's origin underground</li>
+<li><b>distance_from_city_km:</b> Distance from the earthquake's epicentre to the nearest city</li>
+<li><b>building_age_years:</b> Average age of buildings in the affected zone</li>
+<li><b>severe_damage:</b> Output (1 = Severe Damage, 0 = Minor Damage)</li>
+
+      </ul>
+      <p>
+       <b style="color: rgb(50, 166, 128);">Step 2: Explore the Data</b>
+<br>Let's check our data carefully before building anything.
+<br><img width="55%" src="./images/Image_10.png" alt="">
+<br><br>Next, let's check the <b>class distribution</b>. This is important for classification problems.
+<br><img width="40%" src="./images/Image_11.png" alt="">
+<br><br><b>df['severe_damage'].value_counts()</b> counts how many earthquakes are in each class. We always check this because if we had 200 minor damage events and only 20 severe ones, the model could achieve high accuracy just by predicting "minor" for everyone — without learning anything at all. That would be very misleading!
+<br>Our dataset is perfectly balanced — 110 earthquakes caused severe damage and 110 caused minor damage.
+<br><br><b style="color: rgb(50, 166, 128);">Step 3: Prepare the Data</b>
+<br>Just like we did in our previous classes, we separate inputs and outputs, then split into training and test sets. Unlike previous models, Decision Trees do not require scaling because they make decisions using simple comparisons.
+<br><b>First, let's separate X and y.</b>
+<br><img width="60%" src="./images/Image_12.png" alt="">
+<br>X gets all four input columns using double brackets. y gets the <b>severe_damage</b> column — notice it contains only 0s and 1s, not continuous numbers. That is the defining feature of a classification problem.
+
+
+
+
+
+<br><b>Now let's split into training and test sets.</b>
+<br>We will split the data into:
+
+      </p>
+      <ul>
+       <li><b>Training Set:</b> Used to train the model</li>
+<li><b>Test Set:</b> Used to evaluate the model</li>
+      </ul>
+      <p>
+       To split the data, we use <b style="color: blueviolet;">train_test_split</b> from <b style="color: blueviolet;">sklearn.model_selection</b>.
+<br><img width="50%" src="./images/Image_13.png" alt="">
+<br><b style="color: blueviolet;">train_test_split():</b> Automatically splits data into training and test sets.
+<br><b style="color: rgb(28, 172, 28);"><u><i>Syntax:</i></u></b>
+<br>X_train, X_test, y_train, y_test = train_test_split(X, y, test_size, random_state)
+
+      </p>
+      <ul>
+       <li><b>X:</b> Input data to split</li>
+<li><b>y:</b> Output data to split</li>
+<li><b>test_size:</b> Fraction of data for the test set — e.g., 0.20 means 20%</li>
+<li><b>random_state:</b> Fixes the random shuffle so results are the same every time you run the code</li>
+      </ul>
+      <img width="45%" src="./images/Image_14.png" alt="">
+
+      <p>
+       We use <b>test_size=0.2</b> — keeping 20% (44 earthquakes) for testing and 80% (176 earthquakes) for training.
+
+<br>
+<br><b style="color: rgb(50, 166, 128);">Step 4: Build and Train the Model</b>
+<br>Now, let's create and train our Decision Tree model. We will import <b style="color: blueviolet;">DecisionTreeClassifier</b> from <b style="color: blueviolet;">sklearn.tree</b>.
+<br><img width="45%" src="./images/Image_15.png" alt=""><br>
+<br><b style="color: blueviolet;">DecisionTreeClassifier():</b> Used to build Decision Tree classification models.
+<br><b>First, let's create an empty model.</b> We add the <b>max_depth</b> parameter to control how the tree grows.
+<br><img width="50%" src="./images/Image_16.png" alt=""><br>
+<br><b>What this code does</b>
+      </p>
+
+      <ul>
+       <li><b>max_depth=4</b> limits the tree to 4 levels deep — this stops it from growing too complex and memorising the training data instead of learning real patterns</li>
+<li><b>random_state=42</b> ensures we get the same tree every time we run the code</li>
+      </ul>
+      <p>
+       <b>Now let's train it on the training set.</b>
+<br>We train the model using the <b style="color: blueviolet;">fit()</b> method.
+<br><b style="color: blueviolet;">fit():</b> It takes the input data and output values and learns the relationship between them.
+<br><b style="color: rgb(28, 172, 28);"><u><i>Syntax:</i></u></b>
+<br>model.fit(X_train, y_train)
+
+      </p>
+      <ul>
+       <li><b>model:</b> The Decision Tree model</li>
+<li><b>X_train:</b> Training input data</li>
+<li><b>y_train:</b> Actual output values</li>
+      </ul>
+      <img width="40%" src="./images/Image_17.png" alt="">
+
+      <p>
+       <b>model.fit(X_train, y_train)</b> trains the model — the process looks identical to <b>LogisticRegression</b>. scikit-learn keeps the interface consistent on purpose, so once you know the pattern for one model, you know it for all of them!
+<br><br><b style="color: rgb(50, 166, 128);">Step 5: Visualise the Tree</b>
+<br>This is the most exciting part of Decision Trees — we can actually <b>see how the model thinks</b>!
+<br>We will import <b style="color: blueviolet;">plot_tree</b> from <b style="color: blueviolet;">sklearn.tree</b>.
+<br><img width="40%" src="./images/Image_18.png" alt=""><br>
+<br><b style="color: blueviolet;">plot_tree():</b> Draws a visual diagram of the entire Decision Tree, showing every question and every split.
+<br><b style="color: rgb(28, 172, 28);"><u><i>Syntax:</i></u></b>
+<br>plot_tree(model, feature_names, class_names, filled, rounded, fontsize)
+      </p>
+      <ul>
+       <li>model: The trained DecisionTreeClassifier</li>
+<li>feature_names: Names of the input features to label each split</li>
+<li>class_names: Names of the output classes to label the leaves</li>
+<li>filled: If True, colours each box based on the majority class</li>
+<li>rounded: If True, draws boxes with rounded corners instead of sharp edges</li>
+<li>fontsize: Size of the text inside each box</li>
+      </ul>
+
+      <p>
+       First, let's set the figure size so the tree is readable.
+<br><img width="35%" src="./images/Image_19.png" alt="">
+<br><br>Now let's draw the tree.
+<br><img width="80%" src="./images/Image_20.png" alt="">
+
+
+<br><b>What this code does:</b>
+
+      </p>
+      <ul>
+       <li><b>filled=True</b> colours each box — orange for "Severe Damage" majority, blue for "Minor Damage" majority. The darker the colour, the more certain the prediction is at that node</li>
+<li><b>rounded=True</b> makes the boxes visually cleaner with rounded corners</li>
+<li><b>feature_names</b> and <b>class_names</b> replace default numbers with readable labels</li>
+      </ul>
+      <p>
+       <b>Output:</b>
+       <br><img width="100%" src="./images/Image_21.png" alt="">
+      </p>
+      <p>
+       <b style="color: red;">How to read the tree — each box shows:</b>
+      </p>
+      <table>
+       <tr>
+              <th>Line</th>
+              <th>Meaning</th>
+       </tr>
+       <tr>
+              <td>Top line</td>
+              <td>The question being asked (e.g., "Magnitude <= 5.8?")</td>
+       </tr>
+       <tr>
+              <td>gini</td>
+              <td>A measure of how mixed the data is
+<br>Lower value means almost all data points belong to one class
+<br>Higher value means data points are split between different classes
+</td>
+       </tr>
+       <tr>
+              <td>samples</td>
+              <td>How many training earthquakes reached this box</td>
+       </tr>
+       <tr>
+              <td>value</td>
+              <td>[minor, severe] — exact count of each class</td>
+       </tr>
+       <tr>
+              <td>class</td>
+              <td>The majority class at this box</td>
+       </tr>
+      </table>
+
+      <p>
+
+       To predict for a new earthquake, start at the top and follow the YES path (left) or NO path (right) all the way down!
+
+       <br><br><b style="color: rgb(50, 166, 128);">Step 6: Understanding Feature Importance</b>
+<br>Decision Trees automatically tell us which features matter most. Features used <b>near the top</b> of the tree are more important — they split the data into the most distinct groups.
+<br>Let's extract the feature importance scores using <b style="color: blueviolet;">feature_importances_</b>.
+<br><b style="color: blueviolet;">model.feature_importances_:</b> Returns a score between 0 and 1 for each feature. Higher = more important. The numbers always add up to 1.0.
+<br><img width="40%" src="./images/Image_22.png" alt="">
+<br><br>Now let's create a list of our feature names and print each score.
+
+<br><img width="70%" src="./images/Image_23.png" alt="">
+
+
+
+
+
+
+
+<br><br><b style="color: rgb(50, 166, 128);">Step 7: Making Predictions</b>
+<br><b>Logistic Regression</b> gave us two types of predictions — class labels and probabilities. Decision Trees work exactly the same way.
+<br><b style="color: blueviolet;">model.predict()</b> gives a direct answer — 0 (minor damage) or 1 (severe damage). Internally, it routes each earthquake through the tree from the top and returns the class of the leaf it lands in.
+<br><img width="50%" src="./images/Image_24.png" alt=""><br>
+<br><b style="color: rgb(50, 166, 128);">Step 8: Evaluating the Model</b>
+<br>We will import the following functions from <b>sklearn.metrics:</b>
+      </p>
+      <ul>
+       <li><b style="color: blueviolet;">accuracy_score:</b> To measure how many predictions are correct</li>
+<li><b style="color: blueviolet;">confusion_matrix:</b> To understand errors</li>
+      </ul>
+      <img width="50%" src="./images/Image_25.png" alt="">
+      <br><br><p>
+       <b style="color: blueviolet;">Accuracy Score</b>
+<br>Accuracy is the simplest metric — it tells us what percentage of all predictions were correct.
+
+
+<br><b style="color: blueviolet;">accuracy_score():</b> It calculates the fraction of correct predictions.
+<br><b style="color: rgb(28, 172, 28);"><u><i>Syntax:</i></u></b>
+<br>accuracy_score(actual_values, predicted_values)
+
+      </p>
+      <ul>
+         <li><b>actual_values:</b> The real output values (y_test)</li>
+<li><b>predicted_values:</b> The values predicted by the model (y_pred)</li>
+      </ul>
+      <img width="60%" src="./images/Image_26.png" alt="">
+
+      <br><br><p>
+      <b style="color: blueviolet;"> Confusion Matrix</b>
+<br>Accuracy tells us the overall score, but it doesn't tell us where the model is going wrong. The <b>confusion matrix</b> does.
+<br>The confusion matrix is a 2×2 table that breaks every prediction into one of four categories:
+
+      </p>
+
+       <table style="font-size: 1.4rem;width: 60%;">
+    <tr>
+        <th></th>
+        <th>Predicted: Minor <span class="small">(0)</span></th>
+        <th>Predicted: Severe <span class="small">(1)</span></th>
+    </tr>
+
+    <tr>
+        <td class="label">Actual: Minor(0)</td>
+        <td class="green">True Negative ✓</td>
+        <td class="red">False Positive ✗</td>
+    </tr>
+
+    <tr>
+        <td class="label">Actual: Severe (1)</td>
+        <td class="red">False Negative ✗</td>
+        <td class="green">True Positive ✓</td>
+    </tr>
+</table>
+
+
+      <ul>
+       <li><b>True Negative (TN):</b> Model predicted Minor, earthquake actually caused Minor Damage — correct!</li>
+<li><b>True Positive (TP):</b> Model predicted Severe, earthquake actually caused Severe Damage — correct!</li>
+<li><b>False Positive (FP):</b> Model predicted Severe, earthquake actually caused Minor Damage — wrong!</li>
+<li><b>False Negative (FN):</b> Model predicted Minor, earthquake actually caused Severe Damage — wrong! (This is the most dangerous type of error in disaster response — missing a severe event)</li>
+      </ul>
+      <p>
+       <b style="color: blueviolet;">confusion_matrix():</b> It shows how many predictions were correct and where the model made mistakes.
+<br><b style="color: rgb(28, 172, 28);"><u><i>Syntax:</i></u></b>
+<br>confusion_matrix(actual_values, predicted_values)
+
+      </p>
+      <ul>
+       <li><b>actual_values:</b> The real output values (y_test)</li>
+<li><b>predicted_values:</b> The values predicted by the model (y_pred)</li>
+      </ul>
+      <p>
+       Let's compute it.
+       <br><img width="50%" src="./images/Image_27.png" alt="">
+
+<br><br>Now let's visualise the confusion matrix as a heatmap. 
+<br>We will first have to import <b>seaborn</b>.
+<br><img width="25%" src="./images/Image_28.png" alt=""><br>
+<br>Now let's visualize the confusion matrix as a heatmap using heatmap() function of <b>seaborn</b>.
+<br><b style="color: blueviolet;">sns.heatmap():</b> Displays a 2D array as a colour-coded grid with values shown inside each cell.
+<br><b style="color: rgb(28, 172, 28);"><u><i>Syntax:</i></u></b>
+
+<br>sns.heatmap(data, annot, fmt, cmap)
+      </p>
+      <ul>
+       <li><b>data:</b> The 2D array — in our case, the confusion matrix</li>
+<li><b>annot:</b> Whether to show numbers inside cells (True/False)</li>
+<li><b>fmt:</b> Format of numbers ('d' for integers)</li>
+<li><b>cmap:</b> Colour map — e.g., 'Blues'</li>
+<br><img width="25%" src="./images/Image_29.png" alt="">
+      </ul>
+      <p>
+       <b>Output:</b>
+       <br><img width="40%" src="./images/Image_30.png" alt="">
+      </p>
+      <br><p>
+       <b style="color: rgb(50, 166, 128);">Step 9: Predicting for New Earthquakes</b>
+<br>Now let's use our trained model to make predictions on brand new earthquakes that it has never seen.
+<br><b><i>Remember:</i></b> any new data we give to the model must be in the <b>same format as the training data</b> — the same four columns in the same order. We do not retrain the model; we only use it to make predictions.
+<br>Let's create a list of new earthquake events. Each inner list is <b>[magnitude, depth_km, distance_from_city_km, building_age_years]</b>.
+<br><img width="70%" src="./images/Image_31.png" alt="">
+<br><br>Now let's get predictions.
+<br><img width="50%" src="./images/Image_32.png" alt="">
+<br><br>Let's print the results in a table using a for loop with <b>zip()</b>.
+<br><img width="80%" src="./images/Image_33.png" alt="">
+
+
+
+<br><br><b>What this code does:</b>
+
+      </p>
+      <ul>
+       <li><b>zip(labels, new_earthquakes, predictions)</b> loops through all four lists at the same time</li>
+<li><b>result = 'SEVERE' if pred == 1 else 'Minor'</b> converts the 0/1 prediction into a readable label</li>
+<li>The f-string formats each row neatly into a table</li>
+
+      </ul>
+      <p>
+       <b>Output:</b>
+<br><img width="60%" src="./images/Image_34.png" alt="">
+<br>Notice that <b>Earthquake D</b>, despite having a high magnitude (7.2), is predicted as <b>Minor Damage</b>.
+<br>This is because it originates deep underground (90 km) and is far from the city (180 km), which reduces its impact by the time it reaches the surface.
+<br>This shows how the model combines different conditions to make more accurate predictions.
+      </p>
+    </div>
+
+    <!-- Modals -->
+    <br><br>
+
+<script>
+        // Example error message that looks like HTML
+        const errorMessage = "<actual error message>";
+
+        // Correct way: use textContent to avoid HTML parsing
+        document.getElementById("errorBox").textContent = errorMessage;
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
